@@ -19,6 +19,7 @@ export default function Settings() {
   }, [me])
 
   const save = async () => {
+    setMsg('')
     try {
       await api.updateProfile({ name: name.trim() || me?.name, color })
       await refreshProfiles()
@@ -31,6 +32,7 @@ export default function Settings() {
   return (
     <div className="page">
       <Header title="설정" />
+      {!me && <p className="error">내 프로필을 불러오지 못했어요. 잠시 후 다시 열어 주세요.</p>}
       <div className="card form">
         <label>
           내 이름
@@ -59,20 +61,6 @@ export default function Settings() {
           <span>함께 쓰는 사람: <strong>{partner.name}</strong></span>
         </div>
       )}
-      <div className="card small muted">
-        휴대폰 홈 화면에 추가하면 앱처럼 쓸 수 있어요.
-        <br />
-        아이폰: Safari 공유 버튼 → "홈 화면에 추가"
-        <br />
-        안드로이드: Chrome 메뉴 ⋮ → "홈 화면에 추가"
-        {api.mode === 'demo' && (
-          <>
-            <br />
-            <br />
-            지금은 체험 모드라 이 기기에만 저장돼요.
-          </>
-        )}
-      </div>
       <button className="btn" onClick={() => api.signOut()}>로그아웃</button>
     </div>
   )

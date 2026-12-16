@@ -13,7 +13,11 @@ export function createSupabaseApi(url: string, anonKey: string): Api {
     return id
   }
   const check = <T>(res: { data: T; error: { message: string } | null }): T => {
-    if (res.error) throw new Error(res.error.message)
+    if (res.error) {
+      const m = res.error.message
+      if (/permission denied|row-level security/i.test(m)) throw new Error(`서버 권한 설정이 필요해요 (${m})`)
+      throw new Error(m)
+    }
     return res.data
   }
 
@@ -39,7 +43,8 @@ export function createSupabaseApi(url: string, anonKey: string): Api {
       return check(await sb.from('profiles').select('*')) as Profile[]
     },
     async updateProfile(patch) {
-      check(await sb.from('profiles').update(patch).eq('id', await uid()))
+      const rows = check(await sb.from('profiles').update(patch).eq('id', await uid()).select('id'))
+      if (!rows?.length) throw new Error('내 프로필을 찾지 못해 저장하지 못했어요')
     },
 
     async listEvents(from, to) {

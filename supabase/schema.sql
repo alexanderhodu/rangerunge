@@ -116,6 +116,14 @@ drop policy if exists "author deletes entries" on public.entries;
 create policy "author deletes entries" on public.entries
   for delete using (public.is_member() and author_id = auth.uid());
 
+-- 5-1) 로그인한 사람이 표를 쓸 수 있게 권한 주기 (실제 허용 범위는 아래 RLS 규칙이 정함)
+grant usage on schema public to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.events to authenticated;
+grant select, insert, update, delete on public.entries to authenticated;
+grant execute on function public.is_member() to authenticated;
+revoke all on public.allowed_emails from anon, authenticated;
+
 -- 6) 사진 저장소 (비공개 버킷)
 insert into storage.buckets (id, name, public)
 values ('photos', 'photos', false)
