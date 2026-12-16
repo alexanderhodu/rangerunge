@@ -19,14 +19,12 @@
 6. **Project Settings → API**(또는 Data API)에서 **Project URL**과 **anon public key**를 복사해 둡니다.
 
 ### 2. GitHub에 배포하기
-1. 이 저장소의 **Settings → Secrets and variables → Actions → New repository secret**에서 다음 두 개를 추가합니다.
-   - `VITE_SUPABASE_URL`: Project URL
-   - `VITE_SUPABASE_ANON_KEY`: anon public key
+1. Supabase 주소와 공개용 키(publishable key)는 `src/lib/api.ts`에 들어 있습니다. 프로젝트를 바꾸면 이 두 값만 고치면 됩니다.
 2. **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 바꿉니다.
-3. **Actions** 탭에서 *Deploy to GitHub Pages*를 실행합니다(**Run workflow**). 이후에는 `main`에 푸시할 때마다 자동으로 배포됩니다.
+3. `main`에 푸시할 때마다 자동으로 배포됩니다. **Actions** 탭에서 직접 실행할 수도 있습니다.
 4. 몇 분 뒤 `https://<GitHub아이디>.github.io/<저장소이름>/` 주소에서 앱이 열립니다.
 
-> anon key는 브라우저에 공개되어도 되는 키입니다. 데이터는 `schema.sql`의 보안 규칙(RLS) 덕분에 허용된 두 이메일로 로그인해야만 읽고 쓸 수 있습니다.
+> 공개용 키는 브라우저에 공개되어도 되는 키입니다. 데이터는 `schema.sql`의 보안 규칙(RLS) 덕분에 허용된 두 이메일로 로그인해야만 읽고 쓸 수 있습니다. **Secret key나 service_role 키는 절대 코드에 넣지 마세요.**
 
 ### 3. 휴대폰에 설치하기
 - **아이폰:** Safari로 주소를 열고 → 공유 버튼 → **홈 화면에 추가**
@@ -36,7 +34,8 @@
 
 ```bash
 npm install
-npm run dev        # .env.local 이 없으면 체험 모드로 실행
+npm run dev                 # 실제 서버에 연결
+VITE_DEMO=1 npm run dev     # 서버 없이 체험 모드
 npm run build
 ```
 
