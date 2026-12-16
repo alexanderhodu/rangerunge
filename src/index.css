@@ -4,6 +4,7 @@
   --ink: #3b3330;
   --muted: #8e827b;
   --line: #ece3d8;
+  --sel: #f6ebe1;
   --accent: #d9776f;
   --accent-ink: #ffffff;
   --danger: #c0473d;
@@ -65,7 +66,7 @@ main { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 .check input { width: 20px; height: 20px; accent-color: var(--accent); }
 input:not([type='checkbox']), textarea {
   width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px;
-  background: #fffdfa; font-size: 16px; font-weight: 400; color: var(--ink);
+  background: #ffffff; font-size: 16px; font-weight: 400; color: var(--ink);
 }
 input:focus, textarea:focus { outline: 2px solid color-mix(in srgb, var(--accent) 40%, transparent); border-color: var(--accent); }
 textarea { resize: vertical; line-height: 1.6; }
@@ -108,7 +109,7 @@ textarea { resize: vertical; line-height: 1.6; }
 .cell .num { font-size: 15px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; }
 .cell.other { opacity: 0.35; }
 .cell.today .num { border: 1.5px solid var(--accent); }
-.cell.sel { background: #f6ebe1; }
+.cell.sel { background: var(--sel); }
 .cell.sel .num { background: var(--accent); color: #fff !important; border: 0; }
 .dots { display: flex; gap: 3px; align-items: center; height: 10px; }
 .dots i { width: 6px; height: 6px; border-radius: 50%; display: block; }
@@ -147,10 +148,14 @@ textarea { resize: vertical; line-height: 1.6; }
 .thumb { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--line); }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .thumb button { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, 0.55); color: #fff; line-height: 1; }
-.thumb.add { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 2px !important; border: 1.5px dashed var(--line); background: #fffdfa; font-size: 24px; cursor: pointer; }
+.thumb.add { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 2px !important; border: 1.5px dashed var(--line); background: #ffffff; font-size: 24px; cursor: pointer; }
 .thumb.add span { font-size: 12px; }
 
 /* settings */
 .swatches { display: flex; flex-wrap: wrap; gap: 10px; }
 .swatch { width: 34px; height: 34px; border-radius: 50%; border: 3px solid transparent; }
 .swatch.on { border-color: var(--ink); }
+.themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.theme { border: 2px solid transparent; border-radius: 12px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; color: var(--ink); }
+.theme.on { border-color: var(--ink); }
+.theme i { width: 30px; height: 30px; border-radius: 50%; display: block; border: 5px solid; }
