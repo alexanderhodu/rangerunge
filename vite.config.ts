@@ -3,12 +3,16 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // base: './' 이므로 GitHub Pages의 어떤 저장소 이름 아래에서도 동작합니다.
+const buildTime = new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+
 export default defineConfig({
   base: './',
+  define: { __BUILD_TIME__: JSON.stringify(buildTime) },
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: '랑이렁이 다이어리',
@@ -27,6 +31,8 @@ export default defineConfig({
         ],
       },
       workbox: {
+        clientsClaim: true,
+        skipWaiting: true,
         // 데이터는 항상 서버에서 새로 가져오고, 앱 화면 파일만 캐시합니다.
         navigateFallbackDenylist: [/^\/rest\//, /^\/storage\//, /^\/auth\//],
         runtimeCaching: [

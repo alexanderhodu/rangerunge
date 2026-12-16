@@ -82,6 +82,8 @@ textarea { resize: vertical; line-height: 1.6; }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }
 .error { color: var(--danger); font-size: 14px; margin: 0; }
+.ok { color: #3f8a52; font-size: 14px; margin: 0; font-weight: 600; }
+.version { text-align: center; margin-top: 16px; }
 .notice { background: #fff4e0; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin: 0; line-height: 1.5; }
 .badge { background: var(--accent); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px; }
 .avatar { display: inline-grid; place-items: center; border-radius: 50%; color: #fff; font-weight: 700; flex: none; }

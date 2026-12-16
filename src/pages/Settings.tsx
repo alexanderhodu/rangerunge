@@ -9,7 +9,7 @@ export default function Settings() {
   const { me, partner, refreshProfiles } = useAuth()
   const [name, setName] = useState('')
   const [color, setColor] = useState(COLORS[0])
-  const [msg, setMsg] = useState('')
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
 
   useEffect(() => {
     if (me) {
@@ -19,13 +19,13 @@ export default function Settings() {
   }, [me])
 
   const save = async () => {
-    setMsg('')
+    setMsg(null)
     try {
       await api.updateProfile({ name: name.trim() || me?.name, color })
       await refreshProfiles()
-      setMsg('저장했어요')
+      setMsg({ ok: true, text: '저장했어요 ✓' })
     } catch (e) {
-      setMsg(errMsg(e))
+      setMsg({ ok: false, text: errMsg(e) })
     }
   }
 
@@ -52,7 +52,7 @@ export default function Settings() {
             ))}
           </div>
         </div>
-        {msg && <p className="muted small">{msg}</p>}
+        {msg && <p className={msg.ok ? "ok" : "error"}>{msg.text}</p>}
         <button className="btn primary" onClick={save}>저장</button>
       </div>
       {partner && (
@@ -62,6 +62,7 @@ export default function Settings() {
         </div>
       )}
       <button className="btn" onClick={() => api.signOut()}>로그아웃</button>
+      <p className="muted small version">버전 {__BUILD_TIME__}</p>
     </div>
   )
 }
