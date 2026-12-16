@@ -23,7 +23,7 @@ export default function Login() {
   return (
     <div className="login">
       <div className="login-logo">📔</div>
-      <h1>우리 다이어리</h1>
+      <h1>랑이렁이 다이어리</h1>
       <p className="muted">둘만의 일정과 하루를 나눠요</p>
       <form onSubmit={submit} className="card form">
         {api.mode === 'demo' ? (

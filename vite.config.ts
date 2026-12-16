@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: '우리 다이어리',
-        short_name: '우리 다이어리',
+        name: '랑이렁이 다이어리',
+        short_name: '랑이렁이',
         description: '둘이서 나누는 일정과 교환 일기',
         lang: 'ko',
         start_url: './',
