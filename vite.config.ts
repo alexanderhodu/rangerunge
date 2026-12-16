@@ -29,6 +29,17 @@ export default defineConfig({
       workbox: {
         // 데이터는 항상 서버에서 새로 가져오고, 앱 화면 파일만 캐시합니다.
         navigateFallbackDenylist: [/^\/rest\//, /^\/storage\//, /^\/auth\//],
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'fonts',
+              expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
       },
     }),
   ],

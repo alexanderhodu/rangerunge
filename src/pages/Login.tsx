@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { api } from '../lib/api'
 
 export default function Login() {
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(() => localStorage.getItem('last-email') ?? '')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -13,6 +13,7 @@ export default function Login() {
     setError('')
     try {
       await api.signIn(email.trim(), password)
+      localStorage.setItem('last-email', email.trim())
     } catch (err) {
       setError((err as Error).message)
     } finally {
@@ -33,11 +34,11 @@ export default function Login() {
         ) : null}
         <label>
           이메일
-          <input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required={api.mode !== 'demo'} />
+          <input type="email" name="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required={api.mode !== 'demo'} />
         </label>
         <label>
           비밀번호
-          <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required={api.mode !== 'demo'} />
+          <input type="password" name="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required={api.mode !== 'demo'} />
         </label>
         {error && <p className="error">{error}</p>}
         <button className="btn primary" disabled={busy}>
